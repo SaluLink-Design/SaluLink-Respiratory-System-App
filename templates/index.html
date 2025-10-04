@@ -1,0 +1,987 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SaluLink Specialist Aid Documentation App</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #1C1C1C;
+            --secondary-color: #38B6FF;
+            --accent-color: #F7F9FB;
+            --text-color: #000000;
+            --border-color: #E0E0E0;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8f9fa;
+            color: var(--text-color);
+        }
+
+        .sidebar {
+            background: linear-gradient(180deg, rgba(178, 176, 176, 1) 0%, rgba(76, 75, 75, 1) 100%);
+            min-height: 100vh;
+            border-right: 1px solid rgba(28, 28, 28, 0.1);
+        }
+
+        .main-content {
+            background-color: white;
+            min-height: 100vh;
+        }
+
+        .logo-section {
+            text-align: center;
+            padding: 2rem 0;
+        }
+
+        .logo-text {
+            font-size: 2rem;
+            font-weight: 400;
+            color: white;
+            margin-bottom: 1rem;
+        }
+
+        .logo-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(45deg, #9777C0, #E95BEC);
+            border-radius: 50%;
+            margin: 0 auto 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 2rem;
+        }
+
+        .nav-item {
+            margin: 0.5rem 0;
+        }
+
+        .nav-link {
+            color: var(--accent-color);
+            padding: 0.75rem 1rem;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+
+        .nav-link:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+            color: white;
+        }
+
+        .step-card {
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            background: white;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .step-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .step-number {
+            width: 30px;
+            height: 30px;
+            background-color: var(--secondary-color);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            margin-right: 1rem;
+        }
+
+        .step-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--primary-color);
+        }
+
+        .note-textarea {
+            border-radius: 14px;
+            border: 1px solid var(--border-color);
+            padding: 1rem;
+            font-size: 1rem;
+            min-height: 175px;
+            resize: vertical;
+        }
+
+        .btn-primary-custom {
+            background-color: var(--primary-color);
+            border-color: var(--primary-color);
+            border-radius: 8px;
+            padding: 0.75rem 1.5rem;
+            font-weight: 500;
+        }
+
+        .btn-primary-custom:hover {
+            background-color: #333;
+            border-color: #333;
+        }
+
+        .btn-secondary-custom {
+            background-color: var(--secondary-color);
+            border-color: var(--secondary-color);
+            border-radius: 8px;
+            padding: 0.75rem 1.5rem;
+            font-weight: 500;
+        }
+
+        .condition-card {
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 1rem;
+            margin: 0.5rem 0;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .condition-card:hover {
+            border-color: var(--secondary-color);
+            box-shadow: 0 2px 8px rgba(56, 182, 255, 0.2);
+        }
+
+        .condition-card.selected {
+            border-color: var(--secondary-color);
+            background-color: rgba(56, 182, 255, 0.1);
+        }
+
+        .confidence-badge {
+            background-color: var(--secondary-color);
+            color: white;
+            padding: 0.25rem 0.5rem;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+
+        .icd-code-item {
+            border: 1px solid var(--border-color);
+            border-radius: 15px;
+            padding: 0.75rem;
+            margin: 0.5rem 0;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .icd-code-item:hover {
+            border-color: var(--secondary-color);
+        }
+
+        .icd-code-item.selected {
+            border-color: var(--secondary-color);
+            background-color: rgba(56, 182, 255, 0.1);
+        }
+
+        .treatment-section {
+            margin: 1rem 0;
+        }
+
+        .treatment-header {
+            background-color: var(--accent-color);
+            padding: 0.75rem;
+            border-radius: 8px;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .procedure-item {
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 1rem;
+            margin: 0.5rem 0;
+        }
+
+        .file-upload-area {
+            border: 2px dashed var(--border-color);
+            border-radius: 8px;
+            padding: 2rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .file-upload-area:hover {
+            border-color: var(--secondary-color);
+            background-color: rgba(56, 182, 255, 0.05);
+        }
+
+        .file-upload-area.dragover {
+            border-color: var(--secondary-color);
+            background-color: rgba(56, 182, 255, 0.1);
+        }
+
+        .loading-spinner {
+            display: none;
+        }
+
+        .loading-spinner.show {
+            display: inline-block;
+        }
+
+        .alert-custom {
+            border-radius: 8px;
+            border: none;
+        }
+
+        .progress-custom {
+            height: 8px;
+            border-radius: 4px;
+        }
+
+        .disclaimer {
+            background-color: #fff3cd;
+            border: 1px solid #ffeaa7;
+            border-radius: 8px;
+            padding: 1rem;
+            margin: 1rem 0;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="container-fluid">
+        <div class="row">
+            <!-- Sidebar -->
+            <div class="col-md-3 sidebar">
+                <div class="logo-section">
+                    <div class="logo-icon">
+                        <i class="fas fa-lungs"></i>
+                    </div>
+                    <div class="logo-text">SaluLink</div>
+                    <div class="text-light small">Specialist Aid Documentation</div>
+                </div>
+                
+                <nav class="nav flex-column px-3">
+                    <div class="nav-item">
+                        <a class="nav-link" href="#" onclick="startNewConversation()">
+                            <i class="fas fa-plus me-2"></i>New conversation
+                        </a>
+                    </div>
+                    <div class="nav-item">
+                        <a class="nav-link" href="#" onclick="clearConversation()">
+                            <i class="fas fa-trash me-2"></i>Clear conversations
+                        </a>
+                    </div>
+                    <div class="nav-item">
+                        <a class="nav-link" href="#" onclick="toggleTheme()">
+                            <i class="fas fa-sun me-2"></i>Light mode
+                        </a>
+                    </div>
+                    <div class="nav-item">
+                        <a class="nav-link" href="#" onclick="showAccount()">
+                            <i class="fas fa-user me-2"></i>My account
+                        </a>
+                    </div>
+                    <div class="nav-item">
+                        <a class="nav-link" href="#" onclick="showUpdates()">
+                            <i class="fas fa-external-link-alt me-2"></i>Updates & FAQ
+                        </a>
+                    </div>
+                    <div class="nav-item">
+                        <a class="nav-link" href="#" onclick="logout()">
+                            <i class="fas fa-sign-out-alt me-2"></i>Log out
+                        </a>
+                    </div>
+                </nav>
+            </div>
+
+            <!-- Main Content -->
+            <div class="col-md-9 main-content">
+                <div class="container-fluid p-4">
+                    <!-- Header -->
+                    <div class="row mb-4">
+                        <div class="col-12">
+                            <h1 class="display-6 text-center mb-3">
+                                <i class="fas fa-stethoscope me-3 text-primary"></i>
+                                Respiratory System Conditions Documentation
+                            </h1>
+                            <div class="disclaimer text-center">
+                                <i class="fas fa-info-circle me-2"></i>
+                                This app assists with PMB-compliant documentation for Asthma, Bronchiectasis, and COPD conditions.
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Step 1: Clinical Note Input -->
+                    <div class="step-card">
+                        <div class="step-header">
+                            <div class="step-number">1</div>
+                            <div class="step-title">Enter Clinical Note</div>
+                        </div>
+                        <div class="mb-3">
+                            <label for="clinicalNote" class="form-label fw-bold">Patient Notes:</label>
+                            <textarea 
+                                id="clinicalNote" 
+                                class="form-control note-textarea" 
+                                placeholder="Paste or type the clinical note here..."
+                                rows="6"
+                            ></textarea>
+                        </div>
+                        <div class="text-end">
+                            <button id="analyzeBtn" class="btn btn-primary-custom" onclick="analyzeNote()">
+                                <i class="fas fa-search me-2"></i>Analyze Note
+                                <div class="loading-spinner ms-2">
+                                    <i class="fas fa-spinner fa-spin"></i>
+                                </div>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Step 2: Condition Detection Results -->
+                    <div id="conditionDetection" class="step-card" style="display: none;">
+                        <div class="step-header">
+                            <div class="step-number">2</div>
+                            <div class="step-title">Detected Conditions</div>
+                        </div>
+                        <div id="detectedConditionsList"></div>
+                        <div class="text-end mt-3">
+                            <button id="confirmConditionsBtn" class="btn btn-secondary-custom" onclick="confirmConditions()" disabled>
+                                <i class="fas fa-check me-2"></i>Confirm Selected Conditions
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Step 3: ICD Code Selection -->
+                    <div id="icdCodeSelection" class="step-card" style="display: none;">
+                        <div class="step-header">
+                            <div class="step-number">3</div>
+                            <div class="step-title">Select ICD-10 Codes</div>
+                        </div>
+                        <div id="icdCodesList"></div>
+                        <div class="text-end mt-3">
+                            <button id="confirmIcdCodesBtn" class="btn btn-secondary-custom" onclick="confirmIcdCodes()" disabled>
+                                <i class="fas fa-check me-2"></i>Confirm ICD Codes
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Step 4: Treatment Selection -->
+                    <div id="treatmentSelection" class="step-card" style="display: none;">
+                        <div class="step-header">
+                            <div class="step-number">4</div>
+                            <div class="step-title">Select Treatments & Procedures</div>
+                        </div>
+                        <div id="treatmentBaskets"></div>
+                        <div class="text-end mt-3">
+                            <button id="confirmTreatmentsBtn" class="btn btn-secondary-custom" onclick="confirmTreatments()" disabled>
+                                <i class="fas fa-check me-2"></i>Confirm Treatments
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Step 5: Evidence Upload -->
+                    <div id="evidenceUpload" class="step-card" style="display: none;">
+                        <div class="step-header">
+                            <div class="step-number">5</div>
+                            <div class="step-title">Upload Supporting Evidence</div>
+                        </div>
+                        <div id="evidenceUploadAreas"></div>
+                        <div class="text-end mt-3">
+                            <button id="confirmEvidenceBtn" class="btn btn-secondary-custom" onclick="confirmEvidence()">
+                                <i class="fas fa-check me-2"></i>Confirm Evidence
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Step 6: Generate PDF -->
+                    <div id="pdfGeneration" class="step-card" style="display: none;">
+                        <div class="step-header">
+                            <div class="step-number">6</div>
+                            <div class="step-title">Generate PMB Claim Document</div>
+                        </div>
+                        <div class="text-center">
+                            <p class="mb-4">Review all information and generate the final PMB-compliant claim document.</p>
+                            <button id="generatePdfBtn" class="btn btn-primary-custom btn-lg" onclick="generatePDF()">
+                                <i class="fas fa-file-pdf me-2"></i>Generate PDF Claim
+                                <div class="loading-spinner ms-2">
+                                    <i class="fas fa-spinner fa-spin"></i>
+                                </div>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Progress Bar -->
+                    <div class="mt-4">
+                        <div class="progress progress-custom">
+                            <div id="progressBar" class="progress-bar bg-primary" role="progressbar" style="width: 0%"></div>
+                        </div>
+                        <div class="text-center mt-2">
+                            <small class="text-muted">Progress: <span id="progressText">0% Complete</span></small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Custom JavaScript -->
+    <script>
+        // Global state
+        let currentStep = 0;
+        let detectedConditions = [];
+        let confirmedConditions = [];
+        let selectedIcdCodes = [];
+        let selectedTreatments = [];
+        let uploadedEvidence = [];
+
+        // Initialize app
+        document.addEventListener('DOMContentLoaded', function() {
+            updateProgress();
+        });
+
+        // Step 1: Analyze clinical note
+        async function analyzeNote() {
+            const note = document.getElementById('clinicalNote').value.trim();
+            if (!note) {
+                showAlert('Please enter a clinical note before analyzing.', 'warning');
+                return;
+            }
+
+            const analyzeBtn = document.getElementById('analyzeBtn');
+            const spinner = analyzeBtn.querySelector('.loading-spinner');
+            
+            try {
+                analyzeBtn.disabled = true;
+                spinner.classList.add('show');
+
+                const response = await fetch('/api/analyze_note', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({ note: note })
+                });
+
+                const data = await response.json();
+
+                if (data.success) {
+                    detectedConditions = data.detected_conditions;
+                    displayDetectedConditions();
+                    showStep('conditionDetection');
+                    updateProgress();
+                } else {
+                    showAlert(data.error || 'Failed to analyze note', 'danger');
+                }
+            } catch (error) {
+                showAlert('Error analyzing note: ' + error.message, 'danger');
+            } finally {
+                analyzeBtn.disabled = false;
+                spinner.classList.remove('show');
+            }
+        }
+
+        // Display detected conditions
+        function displayDetectedConditions() {
+            const container = document.getElementById('detectedConditionsList');
+            container.innerHTML = '';
+
+            if (detectedConditions.length === 0) {
+                container.innerHTML = '<div class="alert alert-warning">No respiratory conditions detected. Please check your note or try again.</div>';
+                return;
+            }
+
+            detectedConditions.forEach((condition, index) => {
+                const card = document.createElement('div');
+                card.className = 'condition-card';
+                card.innerHTML = `
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <h6 class="mb-1">${condition.condition}</h6>
+                            <small class="text-muted">Keywords: ${condition.matched_keywords.join(', ')}</small>
+                        </div>
+                        <div>
+                            <span class="confidence-badge">${Math.round(condition.confidence * 100)}% confidence</span>
+                        </div>
+                    </div>
+                `;
+                
+                card.addEventListener('click', () => toggleConditionSelection(index));
+                container.appendChild(card);
+            });
+        }
+
+        // Toggle condition selection
+        function toggleConditionSelection(index) {
+            const cards = document.querySelectorAll('.condition-card');
+            cards[index].classList.toggle('selected');
+            
+            const confirmBtn = document.getElementById('confirmConditionsBtn');
+            const selectedCards = document.querySelectorAll('.condition-card.selected');
+            confirmBtn.disabled = selectedCards.length === 0;
+        }
+
+        // Step 2: Confirm conditions
+        async function confirmConditions() {
+            const selectedCards = document.querySelectorAll('.condition-card.selected');
+            const selectedIndices = Array.from(selectedCards).map(card => 
+                Array.from(card.parentNode.children).indexOf(card)
+            );
+
+            confirmedConditions = selectedIndices.map(index => detectedConditions[index]);
+            
+            // Get detailed condition information
+            for (let condition of confirmedConditions) {
+                try {
+                    const response = await fetch('/api/get_condition_details', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                        },
+                        body: JSON.stringify({ condition_name: condition.condition })
+                    });
+
+                    const data = await response.json();
+                    if (data.success) {
+                        condition.details = data.condition_data;
+                    }
+                } catch (error) {
+                    console.error('Error getting condition details:', error);
+                }
+            }
+
+            displayIcdCodes();
+            showStep('icdCodeSelection');
+            updateProgress();
+        }
+
+        // Display ICD codes
+        function displayIcdCodes() {
+            const container = document.getElementById('icdCodesList');
+            container.innerHTML = '';
+
+            confirmedConditions.forEach((condition, conditionIndex) => {
+                const conditionDiv = document.createElement('div');
+                conditionDiv.className = 'mb-4';
+                conditionDiv.innerHTML = `
+                    <h6 class="text-primary mb-3">${condition.condition}</h6>
+                    <div id="icdCodes-${conditionIndex}"></div>
+                `;
+                container.appendChild(conditionDiv);
+
+                const codesContainer = document.getElementById(`icdCodes-${conditionIndex}`);
+                condition.details.icd_codes.forEach((code, codeIndex) => {
+                    const codeItem = document.createElement('div');
+                    codeItem.className = 'icd-code-item';
+                    codeItem.innerHTML = `
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div>
+                                <strong>${code}</strong>
+                                <div class="small text-muted">${condition.details.descriptions[codeIndex]}</div>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" 
+                                       data-condition="${conditionIndex}" 
+                                       data-code="${codeIndex}">
+                            </div>
+                        </div>
+                    `;
+                    codesContainer.appendChild(codeItem);
+                });
+            });
+        }
+
+        // Step 3: Confirm ICD codes
+        function confirmIcdCodes() {
+            const checkboxes = document.querySelectorAll('#icdCodesList input[type="checkbox"]:checked');
+            selectedIcdCodes = Array.from(checkboxes).map(cb => ({
+                conditionIndex: parseInt(cb.dataset.condition),
+                codeIndex: parseInt(cb.dataset.code)
+            }));
+
+            displayTreatmentBaskets();
+            showStep('treatmentSelection');
+            updateProgress();
+        }
+
+        // Display treatment baskets
+        function displayTreatmentBaskets() {
+            const container = document.getElementById('treatmentBaskets');
+            container.innerHTML = '';
+
+            confirmedConditions.forEach((condition, conditionIndex) => {
+                const conditionDiv = document.createElement('div');
+                conditionDiv.className = 'mb-4';
+                conditionDiv.innerHTML = `
+                    <h6 class="text-primary mb-3">${condition.condition}</h6>
+                    <div id="treatments-${conditionIndex}"></div>
+                `;
+                container.appendChild(conditionDiv);
+
+                const treatmentsContainer = document.getElementById(`treatments-${conditionIndex}`);
+                
+                // Diagnostic basket
+                const diagnosticDiv = document.createElement('div');
+                diagnosticDiv.className = 'treatment-section';
+                diagnosticDiv.innerHTML = `
+                    <div class="treatment-header">Diagnostic Basket</div>
+                    <div id="diagnostic-${conditionIndex}"></div>
+                `;
+                treatmentsContainer.appendChild(diagnosticDiv);
+
+                // Ongoing management basket
+                const ongoingDiv = document.createElement('div');
+                ongoingDiv.className = 'treatment-section';
+                ongoingDiv.innerHTML = `
+                    <div class="treatment-header">Ongoing Management Basket</div>
+                    <div id="ongoing-${conditionIndex}"></div>
+                `;
+                treatmentsContainer.appendChild(ongoingDiv);
+
+                // Add procedures
+                addProceduresToBasket(conditionIndex, 'diagnostic', condition.details.diagnostic_basket.procedures);
+                addProceduresToBasket(conditionIndex, 'ongoing', condition.details.ongoing_management_basket.procedures);
+            });
+        }
+
+        // Add procedures to basket
+        function addProceduresToBasket(conditionIndex, basketType, procedures) {
+            const container = document.getElementById(`${basketType}-${conditionIndex}`);
+            
+            procedures.forEach((procedure, procedureIndex) => {
+                const procedureDiv = document.createElement('div');
+                procedureDiv.className = 'procedure-item';
+                procedureDiv.innerHTML = `
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <h6 class="mb-1">${procedure.description}</h6>
+                            <small class="text-muted">Code: ${procedure.code}</small>
+                            <br>
+                            <small class="text-muted">Coverage: ${procedure.coverage_count} procedure(s)</small>
+                            ${procedure.specialist_coverage ? `<br><small class="text-muted">Specialist Coverage: ${procedure.specialist_coverage} per year</small>` : ''}
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" 
+                                   data-condition="${conditionIndex}" 
+                                   data-basket="${basketType}"
+                                   data-procedure="${procedureIndex}">
+                        </div>
+                    </div>
+                `;
+                container.appendChild(procedureDiv);
+            });
+        }
+
+        // Step 4: Confirm treatments
+        function confirmTreatments() {
+            const checkboxes = document.querySelectorAll('#treatmentBaskets input[type="checkbox"]:checked');
+            selectedTreatments = Array.from(checkboxes).map(cb => ({
+                conditionIndex: parseInt(cb.dataset.condition),
+                basketType: cb.dataset.basket,
+                procedureIndex: parseInt(cb.dataset.procedure)
+            }));
+
+            displayEvidenceUploadAreas();
+            showStep('evidenceUpload');
+            updateProgress();
+        }
+
+        // Display evidence upload areas
+        function displayEvidenceUploadAreas() {
+            const container = document.getElementById('evidenceUploadAreas');
+            container.innerHTML = '';
+
+            selectedTreatments.forEach((treatment, index) => {
+                const condition = confirmedConditions[treatment.conditionIndex];
+                const basket = treatment.basketType === 'diagnostic' ? 
+                    condition.details.diagnostic_basket : 
+                    condition.details.ongoing_management_basket;
+                const procedure = basket.procedures[treatment.procedureIndex];
+
+                const uploadDiv = document.createElement('div');
+                uploadDiv.className = 'mb-4';
+                uploadDiv.innerHTML = `
+                    <h6 class="text-primary mb-3">${procedure.description}</h6>
+                    <div class="file-upload-area" data-treatment="${index}">
+                        <i class="fas fa-cloud-upload-alt fa-2x text-muted mb-2"></i>
+                        <p class="mb-2">Drag and drop files here or click to browse</p>
+                        <small class="text-muted">Supported formats: PNG, JPG, PDF, DOC, DOCX, TXT</small>
+                        <input type="file" class="d-none" multiple accept=".png,.jpg,.jpeg,.gif,.pdf,.doc,.docx,.txt">
+                    </div>
+                    <div class="uploaded-files mt-2" id="files-${index}"></div>
+                `;
+                container.appendChild(uploadDiv);
+
+                // Add event listeners
+                const uploadArea = uploadDiv.querySelector('.file-upload-area');
+                const fileInput = uploadArea.querySelector('input[type="file"]');
+                
+                uploadArea.addEventListener('click', () => fileInput.click());
+                uploadArea.addEventListener('dragover', handleDragOver);
+                uploadArea.addEventListener('dragleave', handleDragLeave);
+                uploadArea.addEventListener('drop', (e) => handleDrop(e, index));
+                fileInput.addEventListener('change', (e) => handleFileSelect(e, index));
+            });
+        }
+
+        // File upload handlers
+        function handleDragOver(e) {
+            e.preventDefault();
+            e.currentTarget.classList.add('dragover');
+        }
+
+        function handleDragLeave(e) {
+            e.preventDefault();
+            e.currentTarget.classList.remove('dragover');
+        }
+
+        function handleDrop(e, treatmentIndex) {
+            e.preventDefault();
+            e.currentTarget.classList.remove('dragover');
+            const files = Array.from(e.dataTransfer.files);
+            uploadFiles(files, treatmentIndex);
+        }
+
+        function handleFileSelect(e, treatmentIndex) {
+            const files = Array.from(e.target.files);
+            uploadFiles(files, treatmentIndex);
+        }
+
+        // Upload files
+        async function uploadFiles(files, treatmentIndex) {
+            const treatment = selectedTreatments[treatmentIndex];
+            const condition = confirmedConditions[treatment.conditionIndex];
+            const basket = treatment.basketType === 'diagnostic' ? 
+                condition.details.diagnostic_basket : 
+                condition.details.ongoing_management_basket;
+            const procedure = basket.procedures[treatment.procedureIndex];
+
+            for (let file of files) {
+                const formData = new FormData();
+                formData.append('file', file);
+                formData.append('treatment_id', `treatment_${treatmentIndex}`);
+                formData.append('procedure_code', procedure.code);
+
+                try {
+                    const response = await fetch('/api/upload_evidence', {
+                        method: 'POST',
+                        body: formData
+                    });
+
+                    const data = await response.json();
+                    if (data.success) {
+                        uploadedEvidence.push({
+                            treatment_index: treatmentIndex,
+                            filename: data.filename,
+                            file_path: data.file_path,
+                            procedure_code: procedure.code,
+                            procedure_description: procedure.description
+                        });
+
+                        // Display uploaded file
+                        displayUploadedFile(treatmentIndex, data.filename);
+                    } else {
+                        showAlert(data.error || 'Upload failed', 'danger');
+                    }
+                } catch (error) {
+                    showAlert('Error uploading file: ' + error.message, 'danger');
+                }
+            }
+        }
+
+        // Display uploaded file
+        function displayUploadedFile(treatmentIndex, filename) {
+            const filesContainer = document.getElementById(`files-${treatmentIndex}`);
+            const fileDiv = document.createElement('div');
+            fileDiv.className = 'd-flex justify-content-between align-items-center bg-light p-2 rounded mb-1';
+            fileDiv.innerHTML = `
+                <div>
+                    <i class="fas fa-file me-2"></i>
+                    <small>${filename}</small>
+                </div>
+                <button class="btn btn-sm btn-outline-danger" onclick="removeFile(this)">
+                    <i class="fas fa-times"></i>
+                </button>
+            `;
+            filesContainer.appendChild(fileDiv);
+        }
+
+        // Remove file
+        function removeFile(button) {
+            button.parentElement.remove();
+        }
+
+        // Step 5: Confirm evidence
+        function confirmEvidence() {
+            showStep('pdfGeneration');
+            updateProgress();
+        }
+
+        // Step 6: Generate PDF
+        async function generatePDF() {
+            const generateBtn = document.getElementById('generatePdfBtn');
+            const spinner = generateBtn.querySelector('.loading-spinner');
+            
+            try {
+                generateBtn.disabled = true;
+                spinner.classList.add('show');
+
+                const pdfData = {
+                    original_note: document.getElementById('clinicalNote').value,
+                    confirmed_conditions: confirmedConditions.map(condition => ({
+                        name: condition.condition,
+                        icd_codes: condition.details.icd_codes,
+                        descriptions: condition.details.descriptions
+                    })),
+                    selected_treatments: selectedTreatments.map(treatment => {
+                        const condition = confirmedConditions[treatment.conditionIndex];
+                        const basket = treatment.basketType === 'diagnostic' ? 
+                            condition.details.diagnostic_basket : 
+                            condition.details.ongoing_management_basket;
+                        const procedure = basket.procedures[treatment.procedureIndex];
+                        
+                        return {
+                            basket_type: treatment.basketType,
+                            procedures: [procedure]
+                        };
+                    }),
+                    evidence_files: uploadedEvidence.map(evidence => ({
+                        treatment_name: evidence.procedure_description,
+                        procedure_code: evidence.procedure_code,
+                        filename: evidence.filename,
+                        upload_date: new Date().toLocaleDateString()
+                    }))
+                };
+
+                const response = await fetch('/api/generate_pdf', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify(pdfData)
+                });
+
+                const data = await response.json();
+
+                if (data.success) {
+                    showAlert('PDF generated successfully!', 'success');
+                    
+                    // Create download link
+                    const downloadLink = document.createElement('a');
+                    downloadLink.href = data.download_url;
+                    downloadLink.download = `PMB_Claim_${new Date().toISOString().split('T')[0]}.pdf`;
+                    downloadLink.click();
+                    
+                    updateProgress();
+                } else {
+                    showAlert(data.error || 'Failed to generate PDF', 'danger');
+                }
+            } catch (error) {
+                showAlert('Error generating PDF: ' + error.message, 'danger');
+            } finally {
+                generateBtn.disabled = false;
+                spinner.classList.remove('show');
+            }
+        }
+
+        // Utility functions
+        function showStep(stepId) {
+            const steps = ['conditionDetection', 'icdCodeSelection', 'treatmentSelection', 'evidenceUpload', 'pdfGeneration'];
+            const currentStepIndex = steps.indexOf(stepId);
+            
+            steps.forEach((step, index) => {
+                const element = document.getElementById(step);
+                if (index <= currentStepIndex) {
+                    element.style.display = 'block';
+                } else {
+                    element.style.display = 'none';
+                }
+            });
+            
+            currentStep = currentStepIndex + 1;
+        }
+
+        function updateProgress() {
+            const totalSteps = 6;
+            const progress = (currentStep / totalSteps) * 100;
+            
+            document.getElementById('progressBar').style.width = progress + '%';
+            document.getElementById('progressText').textContent = Math.round(progress) + '% Complete';
+        }
+
+        function showAlert(message, type) {
+            const alertDiv = document.createElement('div');
+            alertDiv.className = `alert alert-${type} alert-custom alert-dismissible fade show`;
+            alertDiv.innerHTML = `
+                ${message}
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            `;
+            
+            // Insert at the top of the main content
+            const mainContent = document.querySelector('.main-content .container-fluid');
+            mainContent.insertBefore(alertDiv, mainContent.firstChild);
+            
+            // Auto-dismiss after 5 seconds
+            setTimeout(() => {
+                if (alertDiv.parentNode) {
+                    alertDiv.remove();
+                }
+            }, 5000);
+        }
+
+        // Sidebar functions
+        function startNewConversation() {
+            if (confirm('Are you sure you want to start a new conversation? All current data will be lost.')) {
+                location.reload();
+            }
+        }
+
+        function clearConversation() {
+            if (confirm('Are you sure you want to clear all conversations?')) {
+                location.reload();
+            }
+        }
+
+        function toggleTheme() {
+            // Theme toggle functionality
+            document.body.classList.toggle('dark-theme');
+        }
+
+        function showAccount() {
+            showAlert('Account management feature coming soon!', 'info');
+        }
+
+        function showUpdates() {
+            showAlert('Updates & FAQ feature coming soon!', 'info');
+        }
+
+        function logout() {
+            if (confirm('Are you sure you want to logout?')) {
+                location.reload();
+            }
+        }
+
+        // Add event listeners for checkboxes
+        document.addEventListener('change', function(e) {
+            if (e.target.type === 'checkbox') {
+                // ICD code checkboxes
+                if (e.target.closest('#icdCodesList')) {
+                    const confirmBtn = document.getElementById('confirmIcdCodesBtn');
+                    const checkedBoxes = document.querySelectorAll('#icdCodesList input[type="checkbox"]:checked');
+                    confirmBtn.disabled = checkedBoxes.length === 0;
+                }
+                
+                // Treatment checkboxes
+                if (e.target.closest('#treatmentBaskets')) {
+                    const confirmBtn = document.getElementById('confirmTreatmentsBtn');
+                    const checkedBoxes = document.querySelectorAll('#treatmentBaskets input[type="checkbox"]:checked');
+                    confirmBtn.disabled = checkedBoxes.length === 0;
+                }
+            }
+        });
+    </script>
+</body>
+</html>

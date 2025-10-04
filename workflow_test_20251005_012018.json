@@ -1,0 +1,200 @@
+{
+  "test_timestamp": "2025-10-05T01:20:18.198713",
+  "original_note": "\n    Patient presents with chronic cough and wheezing consistent with asthma. \n    History of recurrent respiratory infections. Spirometry shows airflow obstruction.\n    Patient is a 45-year-old male with 20 pack-year smoking history.\n    ",
+  "detected_conditions": [
+    {
+      "condition": "Chronic Obstructive Pulmonary Disease",
+      "confidence": 0.8,
+      "matched_keywords": [
+        "airflow obstruction",
+        "smoking",
+        "chronic cough"
+      ],
+      "method": "pattern_matching"
+    },
+    {
+      "condition": "Asthma",
+      "confidence": 0.4,
+      "matched_keywords": [
+        "asthma",
+        "wheezing"
+      ],
+      "method": "pattern_matching"
+    },
+    {
+      "condition": "Bronchiectasis",
+      "confidence": 0.3,
+      "matched_keywords": [
+        "chronic cough"
+      ],
+      "method": "pattern_matching"
+    }
+  ],
+  "confirmed_conditions": [
+    {
+      "name": "Chronic Obstructive Pulmonary Disease",
+      "icd_codes": [
+        "J43.0",
+        "J43.1",
+        "J43.2",
+        "J43.8",
+        "J43.9",
+        "J44.0",
+        "J44.1",
+        "J44.8",
+        "J44.9"
+      ],
+      "descriptions": [
+        "MacLeod's syndrome",
+        "Panlobular emphysema",
+        "Centrilobular emphysema",
+        "Other emphysema",
+        "Emphysema, unspecified",
+        "Chronic obstructive pulmonary disease with acute lower respiratory infection",
+        "Chronic obstructive pulmonary disease with acute exacerbation, unspecified",
+        "Other specified chronic obstructive pulmonary disease",
+        "Chronic obstructive pulmonary disease, unspecified"
+      ],
+      "diagnostic_basket": {
+        "procedures": [
+          {
+            "description": "X-ray of the chest two views, PA and lateral",
+            "code": "30110",
+            "coverage_count": 1,
+            "specialist_coverage": null
+          },
+          {
+            "description": "Flow volume test",
+            "code": "1188 or 1186",
+            "coverage_count": 1,
+            "specialist_coverage": null
+          },
+          {
+            "description": "Alpha-1-antitrypsin",
+            "code": "4005",
+            "coverage_count": 1,
+            "specialist_coverage": null
+          }
+        ]
+      },
+      "ongoing_management_basket": {
+        "procedures": [
+          {
+            "description": "Peak flow",
+            "code": "1192",
+            "coverage_count": 2,
+            "specialist_coverage": 1
+          },
+          {
+            "description": "Flow volume test",
+            "code": "1186",
+            "coverage_count": 1,
+            "specialist_coverage": null
+          },
+          {
+            "description": "Drug level in biological fluid",
+            "code": "4081 or 4370 or 4493",
+            "coverage_count": 2,
+            "specialist_coverage": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "Asthma",
+      "icd_codes": [
+        "J45.0",
+        "J45.1",
+        "J45.8",
+        "J45.9",
+        "J46"
+      ],
+      "descriptions": [
+        "Predominantly allergic asthma",
+        "Nonallergic asthma",
+        "Mixed asthma",
+        "Asthma, unspecified",
+        "Status asthmaticus"
+      ],
+      "diagnostic_basket": {
+        "procedures": [
+          {
+            "description": "Flow volume test",
+            "code": "1188 or 1186",
+            "coverage_count": 1,
+            "specialist_coverage": null
+          },
+          {
+            "description": "Peak flow",
+            "code": "1192",
+            "coverage_count": 1,
+            "specialist_coverage": null
+          }
+        ]
+      },
+      "ongoing_management_basket": {
+        "procedures": [
+          {
+            "description": "Flow volume test",
+            "code": "1188 or 1186",
+            "coverage_count": 2,
+            "specialist_coverage": 2
+          },
+          {
+            "description": "Peak flow",
+            "code": "1192",
+            "coverage_count": 3,
+            "specialist_coverage": null
+          }
+        ]
+      }
+    }
+  ],
+  "selected_treatments": [
+    {
+      "basket_type": "Diagnostic",
+      "procedures": [
+        {
+          "description": "X-ray of the chest two views, PA and lateral",
+          "code": "30110",
+          "coverage_count": 1,
+          "specialist_coverage": null
+        }
+      ]
+    },
+    {
+      "basket_type": "Ongoing Management",
+      "procedures": [
+        {
+          "description": "Peak flow",
+          "code": "1192",
+          "coverage_count": 2,
+          "specialist_coverage": 1
+        }
+      ]
+    },
+    {
+      "basket_type": "Diagnostic",
+      "procedures": [
+        {
+          "description": "Flow volume test",
+          "code": "1188 or 1186",
+          "coverage_count": 1,
+          "specialist_coverage": null
+        }
+      ]
+    },
+    {
+      "basket_type": "Ongoing Management",
+      "procedures": [
+        {
+          "description": "Flow volume test",
+          "code": "1188 or 1186",
+          "coverage_count": 2,
+          "specialist_coverage": 2
+        }
+      ]
+    }
+  ],
+  "pdf_path": "generated_pdfs/PMB_Claim_20251005_012018.pdf"
+}
